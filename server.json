@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.djs-andorra/djs-andorra",
+  "title": "DJs Andorra",
+  "description": "Electronic music parties in Andorra: what's on tonight, this weekend and later, with DJs and venues.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.djs.ad",
+  "icons": [
+    {
+      "src": "https://www.djs.ad/icons/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/djs-andorra/djs-andorra-mcp",
+    "source": "github",
+    "id": "1473982563"
+  },
+  "remotes": [{ "type": "streamable-http", "url": "https://www.djs.ad/mcp" }]
+}
