@@ -1,6 +1,6 @@
 # DJs Andorra public MCP specification
 
-Version **1.0.0**. This document describes only the public, unauthenticated MCP server. It was written from a live `initialize` / `tools/list` of the endpoint and from public pages on [www.djs.ad](https://www.djs.ad).
+Version **1.1.0**. This document describes only the public, unauthenticated MCP server. It was written from a live `initialize` / `tools/list` of the endpoint and from public pages on [www.djs.ad](https://www.djs.ad).
 
 ## Endpoint
 
@@ -22,7 +22,7 @@ On `initialize`, the server identifies itself as:
 {
   "name": "djs-andorra",
   "title": "DJs Andorra",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://www.djs.ad"
 }
 ```
@@ -158,15 +158,16 @@ Full details of one party by its id (from another tool), or its djs.ad/festes/<n
 
 Successful `tools/call` results include:
 
-- `content`: a list with one `{ "type": "text", "text": "..." }` item. The text is a Catalan list of matching parties (translate it for the user if needed). Each party includes its night and time, name, venue and town, and the party page (`https://www.djs.ad/festes/<slug>`). List tools end with `Font: DJs Andorra (https://www.djs.ad), CC BY 4.0.` `get_party` also includes the party's description and a tickets or source link when known.
+- `content`: a list with one `{ "type": "text", "text": "..." }` item. The text is a Catalan list of matching parties (translate it for the user if needed). Each party includes its night and time, name, venue and town, and the party page (`https://www.djs.ad/festes/<slug>?ref=mcp`). When a list tool found parties, the list is followed by one line pointing to the full agenda: `Tota l'agenda de festes d'Andorra, cada setmana: https://www.djs.ad/?ref=mcp`. Empty answers leave it out. List tools end with `Font: DJs Andorra (https://www.djs.ad), CC BY 4.0.` `get_party` also includes the party's description and a tickets or source link when known.
 - `structuredContent`: machine-readable records plus the licence.
 
 List tools (`whats_on_tonight`, `this_weekend`, `search_parties`) use:
 
 ```json
 {
-  "count": 0,
-  "parties": [],
+  "count": 1,
+  "parties": [{ "id": "…", "url": "https://www.djs.ad/festes/<slug>?ref=mcp", "…": "…" }],
+  "more": "https://www.djs.ad/?ref=mcp",
   "license": {
     "name": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/",
@@ -176,9 +177,19 @@ List tools (`whats_on_tonight`, `this_weekend`, `search_parties`) use:
 }
 ```
 
-`get_party` uses `{ "party": { ... }, "license": { ... } }` with the same licence object.
+`more` is present only when `count` is above 0. `get_party` uses `{ "party": { ... }, "license": { ... } }` with the same licence object.
 
-Each public party object includes: `id`, `url`, `name`, `startDate`, `endDate`, `night`, `description`, `image`, `shareImage`, `location` (`name`, `town`, `address`, `url`, `map`) and `performers`. These are the same public fields as the keyless REST read tier at `https://www.djs.ad/api/v1`.
+Each public party object includes: `id`, `url`, `name`, `startDate`, `endDate`, `night`, `description`, `image`, `shareImage`, `location` (`name`, `town`, `address`, `url`, `map`) and `performers`. These are the same public fields as the keyless REST read tier at `https://www.djs.ad/api/v1`, except that `url` carries `?ref=mcp`.
+
+## Usage counting
+
+Since 1.1.0 the server keeps anonymous counts, per day in Andorra time, so DJs Andorra can see whether assistants use it:
+
+- each `tools/call`: the tool name, the calling app's name (the `clientInfo.name` sent on `initialize`, or the first product name of the `User-Agent`), how many parties came back and how long the answer took;
+- each `initialize`: the app's name;
+- each page visit from a link with `ref=mcp`: whether it looks like a browser or a fetcher.
+
+Nothing about a person is stored: no IP address, no question text or arguments, no account. Counts are summed per day and app, never kept as single requests. Privacy policy: [www.djs.ad/privacitat](https://www.djs.ad/privacitat).
 
 ## Dates, licence and further docs
 
