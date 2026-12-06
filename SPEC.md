@@ -183,13 +183,13 @@ Each public party object includes: `id`, `url`, `name`, `startDate`, `endDate`, 
 
 ## Usage counting
 
-Since 1.1.0 the server keeps anonymous counts, per day in Andorra time, so DJs Andorra can see whether assistants use it:
+Since 1.1.0 the server keeps anonymous usage counts, so DJs Andorra can see whether assistants use it. Each use is stored as one anonymous record with its time:
 
 - each `tools/call`: the tool name, the calling app's name (the `clientInfo.name` sent on `initialize`, or the first product name of the `User-Agent`), how many parties came back and how long the answer took;
 - each `initialize`: the app's name;
 - each page visit from a link with `ref=mcp`: whether it looks like a browser or a fetcher.
 
-Nothing about a person is stored: no IP address, no question text or arguments, no account. Counts are summed per day and app, never kept as single requests. Privacy policy: [www.djs.ad/privacitat](https://www.djs.ad/privacitat).
+Nothing about a person is stored: no IP address, no question text or arguments, no account, no cookie. Privacy policy: [www.djs.ad/privacitat](https://www.djs.ad/privacitat).
 
 ## Dates, licence and further docs
 
